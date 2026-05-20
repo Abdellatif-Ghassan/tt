@@ -1,0 +1,18 @@
+
+const express = require("express");
+const cors = require("cors");
+
+const reservationRoutes = require("./routes/reservations");
+
+const app = express();
+
+app.use(cors());
+app.use(express.json());
+
+app.use("/api/reservations", reservationRoutes);
+
+const PORT = 5000;
+
+app.listen(PORT, () => {
+  console.log(`Server running on port ${PORT}`);
+});
